@@ -1474,10 +1474,11 @@ window.COUNTRIES = [
 {
 "c": "kp",
 "n": "North Korea",
-"a": 2.0,
-"r": "1:2",
+"a": 1.65,
+"r": "1:1.65",
 "t": "p",
 "emoji": "🇰🇵",
+"note": "North Korea's revised constitution (amended March 2026, published November 2026) changed the flag's proportions from 1:2 to 1:1.65, the first change since 1948. The design is otherwise the same. The picture here is shortened to 1:1.65, with the disc kept one third of the way along from the pole, since the new text gives only the ratio. North Korea has not said when flags in the new shape will replace the old ones.",
 "src": "https://en.wikipedia.org/wiki/Flag_of_North_Korea",
 "srcLabel": "Wikipedia: Flag of North Korea",
 "gov": 0
