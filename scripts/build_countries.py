@@ -29,7 +29,7 @@ NAMES = {
 }
 
 # Official proportions where a small-denominator fraction of the viewBox would mislead.
-RATIO = {"SV": "189:335", "TG": "1:1.618 (golden ratio)", "NP": "not rectangular"}
+RATIO = {"SV": "189:335", "KP": "1:1.65", "TG": "1:1.618 (golden ratio)", "NP": "not rectangular"}
 
 # Design types: p = plain geometric design (general rule), e = emblem, figure or writing,
 # uk = Union Flag (rotate only), np = Nepal (not rectangular).
@@ -107,6 +107,7 @@ NOTES = {
     "NP": "Nepal's flag is two stacked pennants and the only non-rectangular national flag. The hoist is the straight left edge. There is no standard vertical form, so display it in its own shape.",
     "KR": "The arrangement of the trigrams and of the red and blue halves of the taegeuk changes if the flag is turned the wrong way, so check it carefully against the picture.",
     "SY": "The picture shows the green, white and black flag with three red stars that the 2025 Constitutional Declaration made the national flag. The earlier red, white and black flag with two green stars is no longer official.",
+    "KP": "North Korea's revised constitution (amended March 2026, published November 2026) changed the flag's proportions from 1:2 to 1:1.65, the first change since 1948. The design is otherwise the same. The picture here is shortened to 1:1.65, with the disc kept one third of the way along from the pole, since the new text gives only the ratio. North Korea has not said when flags in the new shape will replace the old ones.",
     "CH": "Square and symmetrical, so it looks the same whichever way it hangs.",
     "BR": "Brazil is sometimes listed among countries with a special design for vertical hanging, but that is not confirmed in official sources here.",
 }
@@ -130,8 +131,13 @@ def load_links():
             links[code.upper()] = (url, label)
     return links
 
+def flag_file(code):
+    """Local corrections in data/flag-overrides/ take precedence over the upstream image."""
+    override = os.path.join(ROOT, "data", "flag-overrides", code.lower() + ".svg")
+    return override if os.path.exists(override) else os.path.join(SRC, "svg", code.lower() + ".svg")
+
 def aspect(code):
-    s = open(os.path.join(SRC, "svg", code.lower() + ".svg"), encoding="utf-8").read()
+    s = open(flag_file(code), encoding="utf-8").read()
     if re.search(r"<script|javascript:|\son\w+=|<foreignObject|href=\"https?:", s, re.I):
         raise SystemExit("unexpected content in " + code)
     head = s[:3000]
@@ -170,7 +176,7 @@ for c in CODES:
         title = WIKI.get(c, "Flag_of_" + row["n"].replace(" ", "_"))
         row["src"], row["srcLabel"], row["gov"] = "https://en.wikipedia.org/wiki/" + title, "Wikipedia: " + title.replace("_", " ").replace("%C3%A3", "ã").replace("%C3%A9", "é").replace("%C3%AD", "í"), 0
     out.append(row)
-    shutil.copyfile(os.path.join(SRC, "svg", c.lower() + ".svg"), os.path.join(ROOT, "flags", c.lower() + ".svg"))
+    shutil.copyfile(flag_file(c), os.path.join(ROOT, "flags", c.lower() + ".svg"))
 
 out.sort(key=lambda r: r["n"])
 with open(os.path.join(ROOT, "countries.js"), "w", encoding="utf-8") as fh:

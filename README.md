@@ -13,6 +13,8 @@ Open `index.html` in a browser, or serve the folder with any static host (for ex
 - `index.html` – the page
 - `countries.js` – generated country data
 - `flags/` – flag SVGs from [hampusborgos/country-flags](https://github.com/hampusborgos/country-flags) (public domain, from Wikimedia Commons)
+- `data/flag-overrides/`: corrected flag images used instead of the upstream ones (North Korea's 2026 change to 1:1.65)
+- `data/official_links.tsv`: official government sources per country
 - `scripts/build_countries.py` – regenerates `countries.js` and `flags/` from a checkout of that repository:
 
 ```sh
